@@ -57,9 +57,6 @@ class TaxonomyRepo:
         return self._get_resource(table_name,
                                   component='feature-data-taxonomy')
 
-    def variances(self, table_name):
-        return self._get_resource(table_name, component='variances')
-
     def model(self, table_name):
         model = self._get_resource(table_name, component='model')
         if model is None:
