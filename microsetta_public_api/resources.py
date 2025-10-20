@@ -79,14 +79,6 @@ def _transform_single_table(dict_, resource_name):
         'variances': biom.Table,
     }
     new_resource = deepcopy(dict_)
-    for key, value in dict_.items():
-        if key in semantic_types:
-            new_resource[key] = _parse_q2_data(value,
-                                               semantic_types[key],
-                                               view_type=views.get(key, None),
-                                               )
-        elif key in biom_kws:
-            new_resource[key] = biom.load_table(value)
 
     cache_taxonomy = new_resource.get('cache-taxonomy', True)
     if 'feature-data-taxonomy' in new_resource and cache_taxonomy:
