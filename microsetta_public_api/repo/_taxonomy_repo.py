@@ -17,16 +17,16 @@ class TaxonomyRepo:
         return self._tables
 
     def _get_resource(self, name, component=None):
-        if name not in self.tables:
-            raise ValueError(f'No table with taxonomy available for `{name}`')
-        else:
-            res = self.tables[name]
-            if component is not None:
-                # should always give a table and data for
-                #  'feature-data-taxonomy' and 'table', but may return None
-                #  for 'variances
-                res = res.get(component, None)
-            return res
+        """TODO: Implement this function"""
+        if name not in self._tables:
+            return None
+    
+        resource = self._tables[name]
+    
+        if component is None:
+            return resource
+    
+        return resource.get(component)
 
     def resources(self):
         """Return the tables that have taxonomy information accompanying them
