@@ -14,7 +14,7 @@ _gt_named = namedtuple('GroupTaxonomy', ['name', 'taxonomy', 'features',
                                          'feature_ranks'])
 
 
-class GroupTaxonomy(_gt_named):
+class GroupTaxonomy():
     """Minimal information to characterize taxonomic detail of a group
 
     A group may represent the taxonomic detail of a single sample. Or, a group
