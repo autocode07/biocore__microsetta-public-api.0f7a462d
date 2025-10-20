@@ -47,7 +47,7 @@ def _transform_single_table(dict_, resource_name):
                             non_ext_entries=['q2-type', 'table-format',
                                              'cache-taxonomy'],
                             allow_extras=True,
-                            extensions=['.' + table_type]
+                            extensions=[table_type + '.']
                             )
     _validate_dict_of_paths(taxonomy, resource_name,
                             allow_none=True,
