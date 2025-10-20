@@ -128,19 +128,6 @@ def _validate_dict_of_paths(dict_of_paths, name, allow_none=False,
         extensions = ['.qza']
     if non_ext_entries is None:
         non_ext_entries = []
-    if not isinstance(dict_of_paths, dict):
-        raise ValueError(f"Expected '{name}' field to contain a dict. "
-                         f"Got {type(dict_of_paths).__name__}")
-    if required_fields:
-        for field in required_fields:
-            if field not in dict_of_paths:
-                raise ValueError(f"Did not get required field '{field}'.")
-        if not allow_extras:
-            allowed_keys = set(required_fields) | set(non_ext_entries)
-            extra_keys = list(filter(lambda x: x not in allowed_keys,
-                                     dict_of_paths.keys()))
-            if extra_keys:
-                raise ValueError(f"Extra keys: {extra_keys} not allowed.")
 
     for key, value in dict_of_paths.items():
         if key in non_ext_entries:
@@ -150,11 +137,6 @@ def _validate_dict_of_paths(dict_of_paths, name, allow_none=False,
         is_none = value is None
         value_is_existing_qza_path = (has_ext and exists) or \
                                      (is_none and allow_none)
-
-        if not value_is_existing_qza_path:
-            exp_ext = extensions[0] if len(extensions) == 1 else extensions
-            raise ValueError('Expected existing path with {} '
-                             'extension. Got: {}'.format(exp_ext, value))
 
 
 def _replace_paths_with_qza(dict_of_qza_paths, semantic_type, view_type=None):
