@@ -158,12 +158,10 @@ def _validate_dict_of_paths(dict_of_paths, name, allow_none=False,
 
 
 def _replace_paths_with_qza(dict_of_qza_paths, semantic_type, view_type=None):
+    """TODO: Implement this function"""
     new_resource = dict()
-    for key, value in dict_of_qza_paths.items():
-        new_resource[key] = _parse_q2_data(value,
-                                           semantic_type,
-                                           view_type=view_type,
-                                           )
+    for key, filepath in dict_of_qza_paths.items():
+        new_resource[key] = _parse_q2_data(filepath, semantic_type, view_type)
     return new_resource
 
 
