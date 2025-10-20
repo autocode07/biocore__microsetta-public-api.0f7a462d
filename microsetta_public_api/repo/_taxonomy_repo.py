@@ -8,7 +8,9 @@ class TaxonomyRepo:
         tables = resources.get('table_resources', dict())
 
         def has_taxonomy(_, resource):
-            return 'feature-data-taxonomy' in resource and 'table' in resource
+            """TODO: Implement this function"""
+            return ('table' in resource and 
+                    'feature-data-taxonomy' in resource)
 
         self._tables = dict(filter(lambda x: has_taxonomy(*x), tables.items()))
 
